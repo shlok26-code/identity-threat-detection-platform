@@ -1,0 +1,17 @@
+# Run from the repository root (Code/).
+analysis:
+  events_path: data/raw/auth_events.csv
+  labels_path: data/raw/ground_truth.csv
+  features_path: data/processed/identity_features.parquet
+  manifest_path: data/processed/feature_manifest.json
+  split_path: data/processed/split_assignments.csv
+  output_dir: artifacts/analysis
+
+  # Split by unique event timestamps; never shuffle/stratify temporal data.
+  train_fraction: 0.70
+  validation_fraction: 0.15
+
+  # Diagnostics only: high AUC may signal a shortcut in synthetic data.
+  high_auc_threshold: 0.95
+  correlation_threshold: 0.90
+  top_n_features: 12

@@ -1,0 +1,10 @@
+lanl:
+  mode: demo_fixture
+  auth_path: tests/fixtures/lanl/auth_sample.txt
+  redteam_path: tests/fixtures/lanl/redteam_sample.txt
+  output_dir: data/external/lanl_demo
+  report_dir: artifacts/external/lanl_demo
+  min_seconds: 0
+  max_seconds: null
+  max_events: 50000
+  max_lines_scan: 200000

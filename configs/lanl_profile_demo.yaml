@@ -1,0 +1,6 @@
+profile:
+  dataset_mode: demo_fixture
+  input_dir: data/external/lanl_demo
+  redteam_path: tests/fixtures/lanl/redteam_sample.txt
+  output_dir: artifacts/external/lanl_profile_demo
+  top_n: 10

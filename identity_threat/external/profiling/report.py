@@ -1,0 +1,43 @@
+"""Human-readable audit report and its limitations."""
+
+
+def as_markdown(cfg, integrity, population, coverage):
+    lines = [
+        '# Step 12 — LANL External Data Profile and Label Coverage', '',
+        f'**Mode:** `{cfg.dataset_mode}`',
+        '',
+        '> DEMO FORMAT FIXTURE ONLY.' if cfg.dataset_mode == 'demo_fixture' else '> REAL LANL SAMPLE: population summary only; no detector evaluation.',
+        '', '## Input integrity', '',
+        f"- Authentication events: **{integrity['rows']:,}**",
+        f"- LANL_AUTH_V1 numeric features: **{integrity['numeric_feature_columns']}**",
+        f"- Red-team-key matching auth rows: **{integrity['matched_auth_rows']}**",
+        f"- Unverified events (NOT certified benign): **{integrity['unverified_not_benign']}**",
+        '', '## Population', '',
+        f"- Source users: {population['distinct_source_users']:,}",
+        f"- Source computers: {population['distinct_source_computers']:,}",
+        f"- Destination computers: {population['distinct_destination_computers']:,}",
+        f"- Source→destination edges: {population['source_to_destination_edges']:,}",
+        f"- Observed elapsed seconds: {population['elapsed_time_min_seconds']} to {population['elapsed_time_max_seconds']}",
+        f"- Outcome counts: `{population['outcomes']}`",
+        f"- Missing placeholders by field: `{population['missing_field_counts']}`",
+        '', '## Known red-team key coverage', '',
+        f"- Total distinct keys in redteam file: **{coverage['total_known_redteam_keys']}**",
+        f"- Distinct known keys matched by this auth sample: **{coverage['distinct_known_keys_matching_sample']}**",
+        f"- Known keys outside observed sample time range: {coverage['known_keys_outside_sample_time_range']}",
+        f"- Known keys within observed time range but not matched: {coverage['known_keys_within_time_range_but_not_found']}",
+        f"- First/last known-key times: {coverage['earliest_known_key_seconds']} / {coverage['latest_known_key_seconds']} seconds",
+        '', '## Limitations', '',
+        '- **Unverified is not benign.** There is no reliable false-positive-rate denominator.',
+        '- Sampled rows do not represent the complete authentication history.',
+        '- Matching a red-team tuple may match multiple authentication rows; count duplicate keys separately.',
+        '- Red-team coverage is **not** model recall or attack-episode detection.',
+        '- LANL timestamps have an undisclosed epoch; chart days are relative, not calendar dates.',
+        '- Neither previously saved synthetic model nor original held-out test is accessed.',
+        '- Schema excludes MFA, IP geolocation, device posture, and approval records.',
+        '- No detection metrics or deployment claims are produced.',
+        '', '## Output files', '',
+        '- `profile.json` — structured quality, population, and known-key coverage data',
+        '- `sample_volume_by_relative_day.csv` and `known_redteam_keys_by_relative_day.csv`',
+        '- `figures/` — report figures',
+    ]
+    return '\n'.join(lines) + '\n'

@@ -1,0 +1,13 @@
+explain:
+  mode: synthetic_validation
+  source_config: configs/modeling.yaml
+  cases_audit_path: null
+  cases_scores_path: null
+  output_dir: data/analysis/synthetic_explain
+  report_dir: artifacts/explain/synthetic_validation
+  max_events: 20000
+  top_features: 6
+  top_unverified_per_window: 0
+  model_path: artifacts/advanced/models/xgboost.joblib
+  registry_path: artifacts/advanced/models/model_registry_step8.json
+  validation_predictions_path: artifacts/advanced/validation_xgboost_predictions.csv

@@ -1,0 +1,16 @@
+monitor:
+  mode: real_lanl
+  features_path: data/external/lanl_cohort_real/analysis_features.csv
+  scores_path: data/external/lanl_cases_real/case_scores.csv
+  membership_path: data/external/lanl_cohort_real/window_membership.csv
+  labels_path: data/external/lanl_cohort_real/partial_labels.csv
+  cohort_audit_path: artifacts/external/lanl_cohort_real/cohort_audit.json
+  cases_audit_path: artifacts/external/lanl_cases_real/cases_audit.json
+  output_dir: data/external/lanl_monitor_real
+  report_dir: artifacts/external/lanl_monitor_real
+  baseline_window_id: 0
+  expected_window_ids: [0, 1, 2, 3, 4, 5, 6]
+  psi_bins: 10
+  max_rows: 400000
+  api_base_url: http://127.0.0.1:8001
+  api_timeout_seconds: 2.0

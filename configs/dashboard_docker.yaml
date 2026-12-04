@@ -1,0 +1,18 @@
+# Docker-only dashboard config. The browser opens 127.0.0.1 URLs; container API calls use Compose DNS.
+dashboard:
+  host: 0.0.0.0
+  port: 8501
+  api_base_url: http://api:8001
+  mlflow_url: http://127.0.0.1:5000
+  case_scores: data/external/lanl_cases_real/case_scores.csv
+  case_candidates: artifacts/external/lanl_cases_real/known_candidate_context.csv
+  window_profiles: artifacts/external/lanl_cases_real/window_score_profiles.csv
+  cases_audit: artifacts/external/lanl_cases_real/cases_audit.json
+  cohort_audit: artifacts/external/lanl_cohort_real/cohort_audit.json
+  analysis_features: data/external/lanl_cohort_real/analysis_features.csv
+  lanl_sensitivity: data/external/lanl_explain_real/lanl_feature_sensitivity.csv
+  lanl_selected_context: artifacts/external/lanl_explain_real/selected_case_context.csv
+  lanl_explanation_audit: artifacts/external/lanl_explain_real/explanation_audit.json
+  synthetic_global_shap: data/analysis/synthetic_explain/synthetic_global_tree_shap.csv
+  synthetic_examples: data/analysis/synthetic_explain/synthetic_example_tree_shap.csv
+  synthetic_explanation_audit: artifacts/explain/synthetic_validation/explanation_audit.json

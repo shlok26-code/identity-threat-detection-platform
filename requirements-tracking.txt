@@ -1,0 +1,3 @@
+# Optional Step 19 dependency, install separately from requirements-dev.txt.
+-r requirements-dev.txt
+mlflow>=3.7,<4.0

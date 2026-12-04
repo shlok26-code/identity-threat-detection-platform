@@ -1,0 +1,55 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Generated datasets
+data/raw/*
+data/processed/*
+data/external/*
+!data/**/.gitkeep
+
+# Generated analysis outputs
+data/analysis/
+
+# Generated ML artifacts
+artifacts/
+mlruns/
+mlartifacts/
+
+# Logs
+*.log
+logs/
+
+# Synthetic stress-testing datasets
+data/stress/
+
+# generated development datasets
+data/generalization/
+
+@'
+
+# Temporary implementation notes
+README_STEP*.md
+README_FIX_STEP*.md
+README_PATCH*.md
+README_FIX*
+'@ | Add-Content .gitignore

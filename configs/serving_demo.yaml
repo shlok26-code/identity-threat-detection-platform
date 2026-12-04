@@ -1,0 +1,15 @@
+# Run only after completing Step 16 + Step 20 demo explanations.
+serving:
+  mode: demo_fixture
+  host: 127.0.0.1
+  port: 8000
+  max_batch: 50
+  max_body_bytes: 200000
+  lanl_model: artifacts/external/lanl_anomaly_demo/isolation_forest_research.joblib
+  lanl_audit: artifacts/external/lanl_anomaly_demo/anomaly_audit.json
+  lanl_explanation_audit: artifacts/external/lanl_explain_demo/explanation_audit.json
+  synthetic_enabled: false
+  synthetic_model: null
+  synthetic_registry: null
+  synthetic_explanation_audit: null
+  demo_features: data/external/lanl_cohort_demo/analysis_features.csv

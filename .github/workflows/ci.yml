@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eitd-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Python tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+    env:
+      MPLBACKEND: Agg
+      PYTHONHASHSEED: "0"
+      PYTHONUTF8: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            requirements-serving.txt
+            requirements-dashboard.txt
+            requirements-tracking.txt
+            requirements-ci.txt
+
+      - name: Install project and CI dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements-ci.txt
+
+      - name: Check Python syntax and lint
+        run: |
+          python -m ruff check --config .ruff.toml identity_threat tests scripts
+          python -m compileall -q identity_threat tests scripts
+
+      - name: Prepare deterministic test artifacts
+        run: python scripts/ci_prepare_fixtures.py
+
+      - name: Run complete test suite
+        run: python -m pytest -q
+
+  container-build:
+    name: Docker Compose validation and image build
+    runs-on: ubuntu-latest
+    needs: tests
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+
+      - name: Build application image
+        run: docker compose build api

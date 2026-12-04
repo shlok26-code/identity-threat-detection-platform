@@ -1,0 +1,6 @@
+# Install the project's development and optional service dependencies for CI.
+-r requirements-dev.txt
+-r requirements-serving.txt
+-r requirements-dashboard.txt
+-r requirements-tracking.txt
+ruff==0.17.6

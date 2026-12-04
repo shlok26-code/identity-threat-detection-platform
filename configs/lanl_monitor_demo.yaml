@@ -1,0 +1,16 @@
+monitor:
+  mode: demo_fixture
+  features_path: data/external/lanl_cohort_demo/analysis_features.csv
+  scores_path: data/external/lanl_cases_demo/case_scores.csv
+  membership_path: data/external/lanl_cohort_demo/window_membership.csv
+  labels_path: data/external/lanl_cohort_demo/partial_labels.csv
+  cohort_audit_path: artifacts/external/lanl_cohort_demo/cohort_audit.json
+  cases_audit_path: artifacts/external/lanl_cases_demo/cases_audit.json
+  output_dir: data/external/lanl_monitor_demo
+  report_dir: artifacts/external/lanl_monitor_demo
+  baseline_window_id: 0
+  expected_window_ids: [0, 1, 2]
+  psi_bins: 10
+  max_rows: 1000
+  api_base_url: http://127.0.0.1:8001
+  api_timeout_seconds: 2.0

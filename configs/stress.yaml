@@ -1,0 +1,14 @@
+# Independent, harder SYNTHETIC benchmark. Neither training nor test data is read.
+stress:
+  seed: 9173
+  start_date: '2026-04-01'
+  days: 45
+  num_users: 160
+  normal_events_per_user: 65
+  benign_episodes: 100
+  attack_episodes: 45
+  output_data_dir: data/stress
+  output_report_dir: artifacts/stress
+  feature_manifest: data/processed/feature_manifest.json
+  baseline_registry: artifacts/baselines/models/model_registry.json
+  advanced_registry: artifacts/advanced/models/model_registry_step8.json

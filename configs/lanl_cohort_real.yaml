@@ -1,0 +1,24 @@
+cohort:
+  mode: real_lanl
+  auth_path: data/external/lanl/auth.txt.gz
+  redteam_path: data/external/lanl/redteam.txt.gz
+  output_dir: data/external/lanl_cohort_real
+  report_dir: artifacts/external/lanl_cohort_real
+  # Fixed reference times, never computed from redteam keys. UNVERIFIED, not benign.
+  reference_anchors_seconds: [36000, 90000, 120000]
+  # Earliest eligible positive anchors, at least 2h apart, within first 750k LANL seconds.
+  # Run --plan-only and review end timestamp BEFORE triggering the gzip scan.
+  max_attack_windows: 4
+  min_attack_windows: 2
+  max_attack_anchor_seconds: 750000
+  min_attack_separation_seconds: 7200
+  warmup_seconds: 3600
+  analysis_before_seconds: 60
+  analysis_after_seconds: 120
+  short_window_seconds: 60
+  long_window_seconds: 300
+  max_scanned_lines: 250000000
+  max_saved_events: 400000
+  max_window_observed_events: 1500000
+  max_time_batch: 20000
+  progress_every_lines: 5000000

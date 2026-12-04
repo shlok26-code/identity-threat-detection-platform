@@ -1,0 +1,26 @@
+tracking:
+  experiment_name: EITD-Step19-Historical-Research
+  sqlite_db: artifacts/mlflow/tracking.db
+  artifact_store: artifacts/mlflow/run_artifacts
+  manifest: artifacts/tracking/import_manifest.json
+sources:
+  - name: step8_synthetic_validation
+    kind: synthetic_validation
+    audit: artifacts/advanced/validation_model_comparison.json
+    summary: artifacts/advanced/advanced_summary.md
+    figure: artifacts/advanced/figures/validation_precision_recall_bars.png
+  - name: step10_synthetic_development
+    kind: synthetic_development
+    audit: artifacts/generalization/development_metrics.json
+    summary: artifacts/generalization/development_summary.md
+    figure: artifacts/generalization/figures/development_precision_recall.png
+  - name: step16_lanl_reference_anomaly
+    kind: lanl_anomaly
+    audit: artifacts/external/lanl_anomaly_real/anomaly_audit.json
+    summary: artifacts/external/lanl_anomaly_real/anomaly_summary.md
+    figure: artifacts/external/lanl_anomaly_real/score_distributions.png
+  - name: step18_lanl_frozen_case_series
+    kind: lanl_case_series
+    audit: artifacts/external/lanl_cases_real/cases_audit.json
+    summary: artifacts/external/lanl_cases_real/cases_summary.md
+    figure: artifacts/external/lanl_cases_real/window_score_profiles.png

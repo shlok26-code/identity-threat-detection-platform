@@ -1,0 +1,12 @@
+# Step 7. Run from Code/ (repository root).
+modeling:
+  features_path: data/processed/identity_features.parquet
+  manifest_path: data/processed/feature_manifest.json
+  labels_path: data/raw/ground_truth.csv
+  split_path: data/processed/split_assignments.csv
+  output_dir: artifacts/baselines
+  random_seed: 42
+  # Maximum tolerated false-positive rate on BENIGN validation events.
+  # This is a synthetic-benchmark policy, not an operational SLA.
+  max_validation_fpr: 0.05
+  isolation_forest_trees: 200

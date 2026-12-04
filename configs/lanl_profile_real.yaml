@@ -1,0 +1,6 @@
+profile:
+  dataset_mode: real_lanl
+  input_dir: data/external/lanl_processed
+  redteam_path: data/external/lanl/redteam.txt.gz
+  output_dir: artifacts/external/lanl_profile
+  top_n: 15

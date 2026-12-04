@@ -1,0 +1,22 @@
+# Step 10: NEW synthetic development-only experiment. No old stress/test scoring.
+generalization:
+  train:
+    seed: 6311
+    start_date: '2026-05-01'
+    days: 40
+    num_users: 160
+    normal_events_per_user: 45
+    benign_episodes: 120
+    attack_episodes: 120
+  validation:
+    seed: 8422
+    start_date: '2026-07-01'
+    days: 23
+    num_users: 90
+    normal_events_per_user: 40
+    benign_episodes: 72
+    attack_episodes: 48
+  max_validation_fpr: 0.025
+  feature_manifest: data/processed/feature_manifest.json
+  output_data_dir: data/generalization
+  output_report_dir: artifacts/generalization

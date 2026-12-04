@@ -1,0 +1,4 @@
+features:
+  input_path: data/raw/auth_events.csv
+  output_path: data/processed/identity_features.parquet
+  manifest_path: data/processed/feature_manifest.json

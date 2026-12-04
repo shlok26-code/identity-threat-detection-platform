@@ -1,0 +1,16 @@
+cases:
+  mode: real_lanl
+  cohort_data_dir: data/external/lanl_cohort_real
+  cohort_history_audit: artifacts/external/lanl_cohort_real/history_audit.json
+  cohort_audit: artifacts/external/lanl_cohort_real/cohort_audit.json
+  step16_training_data_dir: data/external/lanl_history_real
+  step16_audit: artifacts/external/lanl_anomaly_real/anomaly_audit.json
+  frozen_model_path: artifacts/external/lanl_anomaly_real/isolation_forest_research.joblib
+  output_dir: data/external/lanl_cases_real
+  report_dir: artifacts/external/lanl_cases_real
+  reference_window_ids: [0, 1, 2]
+  attack_window_ids: [3, 4, 5, 6]
+  training_reference_id: 0
+  top_k: 100
+  max_rows: 400000
+  batch_size: 20000

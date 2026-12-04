@@ -1,0 +1,4 @@
+# Optional Step 22 local analyst UI. Reuses the Step 21 serving/test dependency set.
+-r requirements-serving.txt
+httpx>=0.27,<1.0
+streamlit>=1.42,<2.0

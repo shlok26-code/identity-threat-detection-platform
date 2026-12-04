@@ -1,0 +1,20 @@
+history:
+  mode: real_lanl
+  auth_path: data/external/lanl/auth.txt.gz
+  redteam_path: data/external/lanl/redteam.txt.gz
+  output_dir: data/external/lanl_history_real
+  report_dir: artifacts/external/lanl_history_real
+  # Preselected calendar-free LANL relative seconds; these are NOT labeled benign.
+  reference_anchors_seconds: [36000, 90000]
+  attack_anchor_count: 1
+  # Warmup is one full hour before the analysis window; the data stays streamed.
+  warmup_seconds: 3600
+  analysis_before_seconds: 60
+  analysis_after_seconds: 120
+  short_window_seconds: 60
+  long_window_seconds: 300
+  max_scanned_lines: 100000000
+  max_window_observed_events: 1500000
+  max_saved_events: 200000
+  max_time_batch: 20000
+  progress_every_lines: 5000000

@@ -1,0 +1,10 @@
+behavior:
+  mode: demo_fixture
+  events_path: data/external/lanl_targeted_demo/targeted_auth_events.csv
+  labels_path: data/external/lanl_targeted_demo/targeted_partial_labels.csv
+  targeted_audit_path: artifacts/external/lanl_targeted_demo/targeted_audit.json
+  output_dir: data/external/lanl_behavior_demo
+  report_dir: artifacts/external/lanl_behavior_demo
+  short_window_seconds: 60
+  long_window_seconds: 300
+  plot_bin_seconds: 10

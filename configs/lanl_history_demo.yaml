@@ -1,0 +1,18 @@
+history:
+  mode: demo_fixture
+  auth_path: tests/fixtures/lanl/auth_sample.txt
+  redteam_path: tests/fixtures/lanl/redteam_sample.txt
+  output_dir: data/external/lanl_history_demo
+  report_dir: artifacts/external/lanl_history_demo
+  reference_anchors_seconds: [20]
+  attack_anchor_count: 1
+  warmup_seconds: 30
+  analysis_before_seconds: 1
+  analysis_after_seconds: 10
+  short_window_seconds: 5
+  long_window_seconds: 15
+  max_scanned_lines: 1000
+  max_window_observed_events: 1000
+  max_saved_events: 1000
+  max_time_batch: 500
+  progress_every_lines: 500

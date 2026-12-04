@@ -1,0 +1,14 @@
+anomaly:
+  mode: real_lanl
+  input_dir: data/external/lanl_history_real
+  history_audit_path: artifacts/external/lanl_history_real/history_audit.json
+  output_dir: data/external/lanl_anomaly_real
+  report_dir: artifacts/external/lanl_anomaly_real
+  training_window_id: 0       # Reference @ 36000 seconds, unlabeled
+  comparison_window_id: 1     # Reference @ 90000 seconds, unlabeled
+  attack_window_id: 2         # Attack-centered @ 150885 seconds, selected by known key
+  n_estimators: 150
+  max_samples: 1024
+  random_state: 42
+  top_k: 100
+  max_rows: 200000

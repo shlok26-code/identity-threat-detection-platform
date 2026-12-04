@@ -1,0 +1,14 @@
+anomaly:
+  mode: demo_fixture
+  input_dir: data/external/lanl_history_demo
+  history_audit_path: artifacts/external/lanl_history_demo/history_audit.json
+  output_dir: data/external/lanl_anomaly_demo
+  report_dir: artifacts/external/lanl_anomaly_demo
+  training_window_id: 0
+  comparison_window_id: null   # Demo contains only one reference window
+  attack_window_id: 1
+  n_estimators: 50
+  max_samples: 256
+  random_state: 42
+  top_k: 3
+  max_rows: 1000

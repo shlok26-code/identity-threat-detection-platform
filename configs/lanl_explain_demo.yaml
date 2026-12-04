@@ -1,0 +1,13 @@
+explain:
+  mode: lanl_demo
+  source_config: configs/lanl_cases_demo.yaml
+  cases_audit_path: artifacts/external/lanl_cases_demo/cases_audit.json
+  cases_scores_path: data/external/lanl_cases_demo/case_scores.csv
+  output_dir: data/external/lanl_explain_demo
+  report_dir: artifacts/external/lanl_explain_demo
+  max_events: 20
+  top_features: 5
+  top_unverified_per_window: 1
+  model_path: null
+  registry_path: null
+  validation_predictions_path: null

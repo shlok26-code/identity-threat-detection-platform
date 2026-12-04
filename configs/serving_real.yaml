@@ -1,0 +1,15 @@
+# Local research only. Both frozen models must match Step 20 audits.
+serving:
+  mode: real_lanl
+  host: 127.0.0.1
+  port: 8001
+  max_batch: 50
+  max_body_bytes: 200000
+  lanl_model: artifacts/external/lanl_anomaly_real/isolation_forest_research.joblib
+  lanl_audit: artifacts/external/lanl_anomaly_real/anomaly_audit.json
+  lanl_explanation_audit: artifacts/external/lanl_explain_real/explanation_audit.json
+  synthetic_enabled: true
+  synthetic_model: artifacts/advanced/models/xgboost.joblib
+  synthetic_registry: artifacts/advanced/models/model_registry_step8.json
+  synthetic_explanation_audit: artifacts/explain/synthetic_validation/explanation_audit.json
+  demo_features: data/external/lanl_cohort_real/analysis_features.csv

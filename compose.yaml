@@ -1,0 +1,155 @@
+name: eitd-local
+
+services:
+  # This service builds the shared image used by all three services.
+  api:
+    image: eitd-research-stack:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    environment:
+      EITD_CONTAINER_MODE: "1"
+      PYTHONUNBUFFERED: "1"
+    command: ["python", "-m", "identity_threat.serving.run_server", "--config", "configs/serving_docker.yaml"]
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - type: bind
+        source: ./artifacts/external/lanl_anomaly_real
+        target: /app/artifacts/external/lanl_anomaly_real
+        read_only: true
+      - type: bind
+        source: ./artifacts/external/lanl_explain_real
+        target: /app/artifacts/external/lanl_explain_real
+        read_only: true
+      - type: bind
+        source: ./artifacts/advanced/models
+        target: /app/artifacts/advanced/models
+        read_only: true
+      - type: bind
+        source: ./artifacts/explain/synthetic_validation
+        target: /app/artifacts/explain/synthetic_validation
+        read_only: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health/ready', timeout=4).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+    restart: unless-stopped
+
+  mlflow:
+    image: eitd-research-stack:local
+    init: true
+    # Root is limited to this local MLflow service so its named volume is writable.
+    user: "0:0"
+    command:
+      - sh
+      - -c
+      - >-
+        mkdir -p /app/docker_mlflow/run_artifacts &&
+        mlflow server
+        --backend-store-uri sqlite:////app/docker_mlflow/tracking.db
+        --default-artifact-root file:///app/docker_mlflow/run_artifacts
+        --host 0.0.0.0 --port 5000 --workers 1 --allowed-hosts "127.0.0.1:*,localhost:*"
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - type: bind
+        source: ./artifacts/advanced
+        target: /app/artifacts/advanced
+        read_only: true
+      - type: bind
+        source: ./artifacts/generalization
+        target: /app/artifacts/generalization
+        read_only: true
+      - type: bind
+        source: ./artifacts/external/lanl_anomaly_real
+        target: /app/artifacts/external/lanl_anomaly_real
+        read_only: true
+      - type: bind
+        source: ./artifacts/external/lanl_cases_real
+        target: /app/artifacts/external/lanl_cases_real
+        read_only: true
+      - mlflow_store:/app/docker_mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=4).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  dashboard:
+    image: eitd-research-stack:local
+    init: true
+    environment:
+      EITD_CONTAINER_MODE: "1"
+      EITD_DASHBOARD_CONFIG: configs/dashboard_docker.yaml
+      # This URL is rendered into the browser; API-to-API calls use http://api:8001.
+      EITD_API_BROWSER_URL: http://127.0.0.1:8001
+      PYTHONUNBUFFERED: "1"
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - identity_threat/dashboard/app.py
+      - --server.address
+      - 0.0.0.0
+      - --server.port
+      - "8501"
+      - --server.headless
+      - "true"
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - type: bind
+        source: ./artifacts/external/lanl_cases_real
+        target: /app/artifacts/external/lanl_cases_real
+        read_only: true
+      - type: bind
+        source: ./artifacts/external/lanl_cohort_real
+        target: /app/artifacts/external/lanl_cohort_real
+        read_only: true
+      - type: bind
+        source: ./artifacts/external/lanl_explain_real
+        target: /app/artifacts/external/lanl_explain_real
+        read_only: true
+      - type: bind
+        source: ./artifacts/explain/synthetic_validation
+        target: /app/artifacts/explain/synthetic_validation
+        read_only: true
+      - type: bind
+        source: ./data/external/lanl_cases_real
+        target: /app/data/external/lanl_cases_real
+        read_only: true
+      - type: bind
+        source: ./data/external/lanl_cohort_real
+        target: /app/data/external/lanl_cohort_real
+        read_only: true
+      - type: bind
+        source: ./data/external/lanl_explain_real
+        target: /app/data/external/lanl_explain_real
+        read_only: true
+      - type: bind
+        source: ./data/analysis/synthetic_explain
+        target: /app/data/analysis/synthetic_explain
+        read_only: true
+    depends_on:
+      api:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  mlflow_store:
+    name: eitd_mlflow_store

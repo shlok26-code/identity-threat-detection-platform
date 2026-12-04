@@ -1,0 +1,12 @@
+targeted:
+  mode: real_lanl
+  auth_path: data/external/lanl/auth.txt.gz
+  redteam_path: data/external/lanl/redteam.txt.gz
+  output_dir: data/external/lanl_targeted_real
+  report_dir: artifacts/external/lanl_targeted_real
+  anchor_time_count: 1
+  before_seconds: 300
+  after_seconds: 120
+  max_scanned_lines: 100000000
+  max_selected_events: 250000
+  progress_every_lines: 5000000

@@ -1,0 +1,12 @@
+targeted:
+  mode: demo_fixture
+  auth_path: tests/fixtures/lanl/auth_sample.txt
+  redteam_path: tests/fixtures/lanl/redteam_sample.txt
+  output_dir: data/external/lanl_targeted_demo
+  report_dir: artifacts/external/lanl_targeted_demo
+  anchor_time_count: 1
+  before_seconds: 120
+  after_seconds: 120
+  max_scanned_lines: 1000
+  max_selected_events: 1000
+  progress_every_lines: 500

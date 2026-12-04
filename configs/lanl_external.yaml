@@ -1,0 +1,10 @@
+lanl:
+  mode: real_lanl
+  auth_path: data/external/lanl/auth.txt.gz
+  redteam_path: data/external/lanl/redteam.txt.gz
+  output_dir: data/external/lanl_processed
+  report_dir: artifacts/external/lanl
+  min_seconds: 0
+  max_seconds: null
+  max_events: 50000
+  max_lines_scan: 1000000

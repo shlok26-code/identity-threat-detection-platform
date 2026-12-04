@@ -1,0 +1,26 @@
+# Step 8: Run from Code/. Uses the same frozen Step 6 partitions.
+advanced:
+  modeling_config: configs/modeling.yaml
+  baseline_predictions: artifacts/baselines/validation_predictions.csv
+  baseline_metrics: artifacts/baselines/validation_metrics.json
+  output_dir: artifacts/advanced
+  xgboost:
+    n_estimators: 220
+    max_depth: 3
+    learning_rate: 0.05
+    subsample: 0.85
+    colsample_bytree: 0.85
+    min_child_weight: 2
+    reg_lambda: 3.0
+  # Pre-declared sensitivity probes on the validation events ONLY.
+  # Not a new independent dataset; not evidence of deployment robustness.
+  probes:
+    - name: no_recent_failure_history
+      zero_features:
+        - prior_failed_logins_5m
+        - prior_failed_logins_15m
+        - prior_failed_logins_60m
+    - name: no_geographic_history
+      zero_features:
+        - country_changed_since_last_success
+        - prior_distinct_countries_24h

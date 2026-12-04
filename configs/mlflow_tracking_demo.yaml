@@ -1,0 +1,16 @@
+tracking:
+  experiment_name: EITD-Step19-Demo-Research
+  sqlite_db: artifacts/mlflow/tracking_demo.db
+  artifact_store: artifacts/mlflow/demo_run_artifacts
+  manifest: artifacts/tracking/demo_import_manifest.json
+sources:
+  - name: step16_fixture_anomaly
+    kind: lanl_anomaly
+    audit: artifacts/external/lanl_anomaly_demo/anomaly_audit.json
+    summary: artifacts/external/lanl_anomaly_demo/anomaly_summary.md
+    figure: artifacts/external/lanl_anomaly_demo/score_distributions.png
+  - name: step18_fixture_cases
+    kind: lanl_case_series
+    audit: artifacts/external/lanl_cases_demo/cases_audit.json
+    summary: artifacts/external/lanl_cases_demo/cases_summary.md
+    figure: artifacts/external/lanl_cases_demo/window_score_profiles.png
